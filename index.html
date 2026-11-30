@@ -20,6 +20,7 @@
   button:disabled{background:#8aa4d6;cursor:wait}
   #go{margin-top:22px;width:100%}
   #msg{font-size:13px;margin-top:12px;color:#2a7a2a;min-height:18px}
+	.privacy-note{font-size:12px;line-height:1.45;color:#555;margin:12px 0 0}
   #result{display:none;margin:26px auto 0;max-width:820px}
   .bar{position:sticky;top:0;z-index:5;background:#fff;padding:12px 16px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.15);display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
   .bar span{font-weight:bold;flex:1;min-width:140px}
@@ -37,6 +38,8 @@
   <input id="cls" type="text" value="B.Sc. Maths and Computing">
   <label class="f" for="name">Student name</label>
   <input id="name" type="text" placeholder="e.g. Shushank" autofocus>
+	<label class="f" for="roll">Roll number (optional)</label>
+	<input id="roll" type="text" placeholder="e.g. 24MC001">
   <label class="chk"><input id="front" type="checkbox" checked> Include front page</label>
   <button id="go">Generate Preview</button>
   <div id="msg"></div>
@@ -36476,7 +36479,9 @@ function layout(opts, codes, cons){
     y += AFTER + 18;
     page.push({t:"text", s:opts.cls, size:20, y, x:MG, align:"center"}); y += lineH(20) + AFTER + 14;
     page.push({t:"text", s:"Name: " + opts.name, size:20, y, x:MG, align:"center"});
-    D.push({k:"cover", lines:tl, cls:opts.cls, name:opts.name});
+	y += lineH(20) + AFTER;
+	if (opts.roll) page.push({t:"text", s:"Roll Number: " + opts.roll, size:20, y, x:MG, align:"center"});
+	D.push({k:"cover", lines:tl, cls:opts.cls, name:opts.name, roll:opts.roll});
   }
   PROGRAMS.forEach((p, i) => {
     const code = codes[i], con = cons[i];
@@ -36487,17 +36492,30 @@ function layout(opts, codes, cons){
     const head = lineH(26) + AFTER + qLines.length*lineH(16) + AFTER;
     const para = lineH(16) + AFTER;
     const fixedA = head + para*3 + para*4 + 2*AFTER;        // Q-empty, Input:, empty | empty, empty, Output:, empty
-    const availA = LIMIT - MG - fixedA;
-    let sc = scMax, scn = scnMax, mode = "A";
-    const need = () => code.h*sc*PX + con.h*scn*PX;
-    if (need() > availA) {
-      sc = Math.max(Math.min(sc, (availA - con.h*scn*PX) / (code.h*PX)), 1.25);   // shrink code first (floor 1.25x)
-      if (need() > availA) {
-        scn = Math.max((availA - code.h*sc*PX) / (con.h*PX), 0.9);                  // then console (floor 0.9x)
-        if (need() > availA) mode = "B";                                            // else: Output goes to its own page
-      }
-    }
-    newPage();
+		if (!page || (opts.front && i === 0)) newPage();
+		const chooseLayout = startY => {
+			const availA = LIMIT - startY - fixedA;
+			let sc = scMax, scn = scnMax, mode = "A";
+			const need = () => code.h*sc*PX + con.h*scn*PX;
+			if (need() > availA) {
+				sc = Math.max(Math.min(sc, (availA - con.h*scn*PX) / (code.h*PX)), 1.6);
+				if (need() > availA) {
+					scn = Math.max((availA - code.h*sc*PX) / (con.h*PX), 0.9);
+					if (need() > availA) mode = "B";
+				}
+			}
+			return {sc, scn, mode};
+		};
+		let sizing = chooseLayout(y);
+		if (sizing.mode === "B" && y > MG) {
+			const readableCodeHeight = code.h * Math.min(scMax, 1.6) * PX;
+			const availableForCode = LIMIT - (y + head + para + AFTER);
+			if (availableForCode < readableCodeHeight) {
+				newPage();
+				sizing = chooseLayout(y);
+			}
+		}
+		let {sc, scn, mode} = sizing;
     text("Program-" + p.n, 26, {align:"center", ul:true});
     qLines.forEach((l, k) => { page.push({t:"text", s:l, size:16, y, x:MG}); y += lineH(16) + (k === qLines.length-1 ? AFTER : 0); });
     if (mode === "A") {
@@ -36509,7 +36527,7 @@ function layout(opts, codes, cons){
     } else {
       text("Input:", 16);
       const availB = LIMIT - y - AFTER;
-      sc = Math.min(scMax, availB / (code.h*PX));
+		sc = Math.min(scMax, Math.max(Math.min(scMax, 1.6), availB / (code.h*PX)));
       image(code, code.w*sc, code.h*sc);
       newPage();
       text("Output:", 16); empty();
@@ -36584,6 +36602,7 @@ async function buildDocx(S){
       d.lines.forEach((l, i) => kids.push(tp(l, 28, {center:true, spacing:{before:i ? 0 : 3800, after:i === d.lines.length-1 ? 360 : 0}})));
       kids.push(tp(d.cls, 20, {center:true, spacing:{after:280}}));
       kids.push(tp("Name: " + d.name, 20, {center:true}));
+	if (d.roll) kids.push(tp("Roll Number: " + d.roll, 20, {center:true}));
     } else {
       const first = d.p.n === 1 && !S.opts.front;
       kids.push(tp("Program-" + d.p.n, 26, {center:true, ul:true, brk:false, spacing:{after:100}}));
@@ -36617,7 +36636,7 @@ const safeName = s => s.replace(/[^A-Za-z0-9]+/g, "_").replace(/^_|_$/g, "");
 
 $("go").onclick = async () => {
   const name = $("name").value.trim();
-  const opts = {name, cls:$("cls").value.trim() || "B.Sc. Maths and Computing",
+	const opts = {name, roll:$("roll").value.trim(), cls:$("cls").value.trim() || "B.Sc. Maths and Computing",
     title:$("title").value.trim() || "Fundamentals of Programming Lab (FOP Lab) (OSU-107-V)", front:$("front").checked};
   const msg = $("msg"), btn = $("go");
   if (!name) { msg.style.color = "#b00"; msg.textContent = "Please enter your name."; return; }
