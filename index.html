@@ -32,16 +32,17 @@
 <div class="card">
   <h1>C Lab File Maker</h1>
   <p class="sub">Fill the details, check the preview, then download as Word or PDF.</p>
-  <label class="f" for="title">Lab title (front page)</label>
-  <input id="title" type="text" value="Fundamentals of Programming Lab (FOP Lab) (OSU-107-V)">
-  <label class="f" for="cls">Class</label>
-  <input id="cls" type="text" value="B.Sc. Maths and Computing">
+	<label class="f" for="cls">Class</label>
+	<select id="cls" style="width:100%;padding:10px;font-size:15px;border:1px solid #bbb;border-radius:6px">
+		<option value="B.Sc. Mathematics &amp; Computing (2026&ndash;30)">B.Sc. Mathematics &amp; Computing</option>
+		<option value="B.Sc. Mathematics (2026&ndash;30)">B.Sc. Mathematics</option>
+	</select>
   <label class="f" for="name">Student name</label>
   <input id="name" type="text" placeholder="e.g. Shushank" autofocus>
-	<label class="f" for="roll">Roll number (optional)</label>
-	<input id="roll" type="text" placeholder="e.g. 24MC001">
+	<label class="f" for="roll">Roll number</label>
+	<input id="roll" type="text" placeholder="e.g. 24MC001" required>
   <label class="chk"><input id="front" type="checkbox" checked> Include front page</label>
-  <button id="go">Generate Preview</button>
+	<button id="go">Generate Preview</button>
   <div id="msg"></div>
 </div>
 <div id="result">
@@ -36306,6 +36307,156 @@ while (n === a[++i] && n === a[++i] && n === a[++i] && n === a[++i] && n === a[+
 const PROGRAMS = [{"n": 1, "code": "/* Program 1: Print HELLO */\n#include <stdio.h>\n\nint main()\n{\n    printf(\"HELLO\\n\");\n    return 0;\n}\n\n", "ni": 0, "out": "HELLO"}, {"n": 2, "code": "/* Program 2: Add two numbers */\n#include <stdio.h>\n\nint main()\n{\n    int a, b, sum;\n\n    printf(\"Enter first number: \");\n    scanf(\"%d\", &a);\n    printf(\"Enter second number: \");\n    scanf(\"%d\", &b);\n\n    sum = a + b;\n    printf(\"Sum = %d\\n\", sum);\n    return 0;\n}\n\n", "ni": 2, "out": "Enter first number: 15\nEnter second number: 25\nSum = 40"}, {"n": 3, "code": "/* Program 3: Simple interest */\n/* Formula: SI = (P * R * T) / 100 */\n#include <stdio.h>\n\nint main()\n{\n    float p, r, t, si;\n\n    printf(\"Enter principal amount: \");\n    scanf(\"%f\", &p);\n    printf(\"Enter rate of interest (%%): \");\n    scanf(\"%f\", &r);\n    printf(\"Enter time (years): \");\n    scanf(\"%f\", &t);\n\n    si = (p * r * t) / 100;\n    printf(\"Simple Interest = %.2f\\n\", si);\n    return 0;\n}\n\n", "ni": 3, "out": "Enter principal amount: 5000\nEnter rate of interest (%): 8\nEnter time (years): 2\nSimple Interest = 800.00"}, {"n": 4, "code": "/* Program 4: Absolute value of a number */\n#include <stdio.h>\n\nint main()\n{\n    int num, absolute;\n\n    printf(\"Enter a number: \");\n    scanf(\"%d\", &num);\n\n    if (num < 0)\n        absolute = -num;    /* make negative number positive */\n    else\n        absolute = num;\n\n    printf(\"Absolute value = %d\\n\", absolute);\n    return 0;\n}\n\n", "ni": 1, "out": "Enter a number: -25\nAbsolute value = 25"}, {"n": 5, "code": "/* Program 5: Swap two numbers */\n#include <stdio.h>\n\nint main()\n{\n    int a, b, temp;\n\n    printf(\"Enter value of a: \");\n    scanf(\"%d\", &a);\n    printf(\"Enter value of b: \");\n    scanf(\"%d\", &b);\n\n    printf(\"Before swapping: a = %d, b = %d\\n\", a, b);\n\n    temp = a;\n    a = b;\n    b = temp;\n\n    printf(\"After swapping:  a = %d, b = %d\\n\", a, b);\n    return 0;\n}\n\n", "ni": 2, "out": "Enter value of a: 10\nEnter value of b: 20\nBefore swapping: a = 10, b = 20\nAfter swapping:  a = 20, b = 10"}, {"n": 6, "code": "/* Program 6: Gross salary of a person */\n/* DA = 40% of basic, HRA = 20% of basic */\n/* Gross Salary = Basic + DA + HRA */\n#include <stdio.h>\n\nint main()\n{\n    float basic, da, hra, gross;\n\n    printf(\"Enter basic salary: \");\n    scanf(\"%f\", &basic);\n\n    da = 0.40 * basic;\n    hra = 0.20 * basic;\n    gross = basic + da + hra;\n\n    printf(\"DA    = %.2f\\n\", da);\n    printf(\"HRA   = %.2f\\n\", hra);\n    printf(\"Gross Salary = %.2f\\n\", gross);\n    return 0;\n}\n\n", "ni": 1, "out": "Enter basic salary: 20000\nDA    = 8000.00\nHRA   = 4000.00\nGross Salary = 32000.00"}, {"n": 7, "code": "/* Program 7: Check even or odd */\n#include <stdio.h>\n\nint main()\n{\n    int num;\n\n    printf(\"Enter a number: \");\n    scanf(\"%d\", &num);\n\n    if (num % 2 == 0)\n        printf(\"%d is Even\\n\", num);\n    else\n        printf(\"%d is Odd\\n\", num);\n    return 0;\n}\n\n", "ni": 1, "out": "Enter a number: 7\n7 is Odd"}, {"n": 8, "code": "/* Program 8: Greatest of three numbers */\n#include <stdio.h>\n\nint main()\n{\n    int a, b, c;\n\n    printf(\"Enter three numbers: \");\n    scanf(\"%d %d %d\", &a, &b, &c);\n\n    if (a >= b && a >= c)\n        printf(\"%d is the greatest\\n\", a);\n    else if (b >= a && b >= c)\n        printf(\"%d is the greatest\\n\", b);\n    else\n        printf(\"%d is the greatest\\n\", c);\n    return 0;\n}\n\n", "ni": 1, "out": "Enter three numbers: 12 45 30\n45 is the greatest"}, {"n": 9, "code": "/* Program 9: Grade of a student */\n#include <stdio.h>\n\nint main()\n{\n    int marks;\n\n    printf(\"Enter marks (0-100): \");\n    scanf(\"%d\", &marks);\n\n    if (marks < 0 || marks > 100)\n        printf(\"Invalid marks!\\n\");\n    else if (marks >= 90)\n        printf(\"Grade: A+\\n\");\n    else if (marks >= 75)\n        printf(\"Grade: A\\n\");\n    else if (marks >= 60)\n        printf(\"Grade: B\\n\");\n    else if (marks >= 45)\n        printf(\"Grade: C\\n\");\n    else if (marks >= 33)\n        printf(\"Grade: D\\n\");\n    else\n        printf(\"Grade: F (Fail)\\n\");\n    return 0;\n}\n\n", "ni": 1, "out": "Enter marks (0-100): 82\nGrade: A"}, {"n": 10, "code": "/* Program 10: Divisors and factorial */\n#include <stdio.h>\n\nint main()\n{\n    int n, i;\n    double fact = 1;    /* double can hold big factorials */\n\n    printf(\"Enter a positive number: \");\n    scanf(\"%d\", &n);\n\n    if (n < 1)\n    {\n        printf(\"Please enter a number greater than 0\\n\");\n        return 0;\n    }\n\n    /* Divisors: numbers that divide n completely */\n    printf(\"Divisors of %d: \", n);\n    for (i = 1; i <= n; i++)\n    {\n        if (n % i == 0)\n            printf(\"%d \", i);\n    }\n    printf(\"\\n\");\n\n    /* Factorial: n! = 1 * 2 * 3 * ... * n */\n    for (i = 1; i <= n; i++)\n        fact = fact * i;\n\n    printf(\"Factorial of %d = %.0f\\n\", n, fact);\n    return 0;\n}\n\n", "ni": 1, "out": "Enter a positive number: 6\nDivisors of 6: 1 2 3 6 \nFactorial of 6 = 720"}, {"n": 11, "code": "/* Program 11: Fibonacci series */\n/* Series: 0 1 1 2 3 5 8 13 ... */\n#include <stdio.h>\n\nint main()\n{\n    int n, i, a = 0, b = 1, next;\n\n    printf(\"How many terms? \");\n    scanf(\"%d\", &n);\n\n    if (n < 1)\n    {\n        printf(\"Please enter a number greater than 0\\n\");\n        return 0;\n    }\n\n    printf(\"Fibonacci series: \");\n    for (i = 1; i <= n; i++)\n    {\n        printf(\"%d \", a);\n        next = a + b;\n        a = b;\n        b = next;\n    }\n    printf(\"\\n\");\n    return 0;\n}\n\n", "ni": 1, "out": "How many terms? 10\nFibonacci series: 0 1 1 2 3 5 8 13 21 34 "}, {"n": 12, "code": "/* Program 12: First ten natural numbers */\n#include <stdio.h>\n\nint main()\n{\n    int i;\n\n    for (i = 1; i <= 10; i++)\n        printf(\"%d \", i);\n\n    printf(\"\\n\");\n    return 0;\n}\n\n", "ni": 0, "out": "1 2 3 4 5 6 7 8 9 10 "}, {"n": 13, "code": "/* Program 13: Reverse of a number */\n#include <stdio.h>\n\nint main()\n{\n    int num, digit, rev = 0;\n\n    printf(\"Enter a number: \");\n    scanf(\"%d\", &num);\n\n    while (num != 0)\n    {\n        digit = num % 10;         /* get last digit */\n        rev = rev * 10 + digit;   /* add it to reverse */\n        num = num / 10;           /* remove last digit */\n    }\n\n    printf(\"Reverse = %d\\n\", rev);\n    return 0;\n}\n\n", "ni": 1, "out": "Enter a number: 1234\nReverse = 4321"}, {"n": 14, "code": "/* Program 14: Multiplication table */\n#include <stdio.h>\n\nint main()\n{\n    int n, i;\n\n    printf(\"Enter a number: \");\n    scanf(\"%d\", &n);\n\n    for (i = 1; i <= 10; i++)\n        printf(\"%d x %d = %d\\n\", n, i, n * i);\n    return 0;\n}\n\n", "ni": 1, "out": "Enter a number: 5\n5 x 1 = 5\n5 x 2 = 10\n5 x 3 = 15\n5 x 4 = 20\n5 x 5 = 25\n5 x 6 = 30\n5 x 7 = 35\n5 x 8 = 40\n5 x 9 = 45\n5 x 10 = 50"}, {"n": 15, "code": "/* Program 15: Grades of a list of students */\n#include <stdio.h>\n\nint main()\n{\n    int n, i, marks[50];\n    char grade;\n\n    printf(\"Enter number of students (max 50): \");\n    scanf(\"%d\", &n);\n    if (n < 1 || n > 50)\n    {\n        printf(\"Invalid number of students!\\n\");\n        return 0;\n    }\n\n    for (i = 0; i < n; i++)\n    {\n        printf(\"Enter marks of student %d: \", i + 1);\n        scanf(\"%d\", &marks[i]);\n    }\n\n    printf(\"\\nStudent   Marks   Grade\\n\");\n    printf(\"-----------------------\\n\");\n    for (i = 0; i < n; i++)\n    {\n        if (marks[i] >= 75)      grade = 'A';\n        else if (marks[i] >= 60) grade = 'B';\n        else if (marks[i] >= 45) grade = 'C';\n        else if (marks[i] >= 33) grade = 'D';\n        else                     grade = 'F';\n\n        printf(\"%4d      %4d      %c\\n\", i + 1, marks[i], grade);\n    }\n    return 0;\n}\n\n", "ni": 4, "out": "Enter number of students (max 50): 3\nEnter marks of student 1: 85\nEnter marks of student 2: 52\nEnter marks of student 3: 28\n\nStudent   Marks   Grade\n-----------------------\n   1        85      A\n   2        52      C\n   3        28      F"}, {"n": 16, "code": "/* Program 16: Power function power(a,b) */\n#include <stdio.h>\n\n/* function declaration */\ndouble power(int a, int b);\n\nint main()\n{\n    int a, b;\n\n    printf(\"Enter base (a): \");\n    scanf(\"%d\", &a);\n    printf(\"Enter exponent (b): \");\n    scanf(\"%d\", &b);\n\n    if (b < 0)\n    {\n        printf(\"Exponent should not be negative\\n\");\n        return 0;\n    }\n\n    printf(\"%d raised to %d = %.0f\\n\", a, b, power(a, b));\n    return 0;\n}\n\n/* function definition: multiplies a, b times */\ndouble power(int a, int b)\n{\n    double result = 1;\n    int i;\n\n    for (i = 1; i <= b; i++)\n        result = result * a;\n\n    return result;\n}\n\n", "ni": 2, "out": "Enter base (a): 2\nEnter exponent (b): 10\n2 raised to 10 = 1024"}, {"n": 17, "code": "/* Program 17: 1-D array in reverse order */\n#include <stdio.h>\n\nint main()\n{\n    int arr[10], i;\n\n    printf(\"Enter 10 numbers:\\n\");\n    for (i = 0; i < 10; i++)\n        scanf(\"%d\", &arr[i]);\n\n    printf(\"Array in reverse order: \");\n    for (i = 9; i >= 0; i--)\n        printf(\"%d \", arr[i]);\n\n    printf(\"\\n\");\n    return 0;\n}\n\n", "ni": 1, "out": "Enter 10 numbers:\n1 2 3 4 5 6 7 8 9 10\nArray in reverse order: 10 9 8 7 6 5 4 3 2 1 "}];
 const QUESTIONS = [
 "Write a program to print “HELLO”.","Write a program to add two numbers.","Write a program to calculate simple interest.","Write a program to calculate absolute value of a number.","Write a program to swap the values of two numbers.","Write a program to find gross salary of a person.","Write a program to check if a number is even or odd.","Write a program to find greatest of three numbers.","Write a program to find the grade of a student given his marks.","Write a program to find divisor or factorial of a given number.","Write a program to print the Fibonacci series.","Write a program to print first ten natural numbers.","Write a program to print the reverse of a number.","Write a program to print the multiplication table of a given number.","Write a program to find grade of a list of students given their marks.","Write a program to using function power(a,b) to calculate the value of a raised to b.","Write a program to print 1-D array of 10 numbers in reverse order."];
+const PROGRAM_LIST = PROGRAMS.flatMap(p => {
+  if (p.n === 4) return [
+	{...p, variant:"1. Using abs() function", ni:1,
+	  code:`/* Program 4: Absolute value using abs() */
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+	int number;
+
+	printf("Enter a number: ");
+	scanf("%d", &number);
+
+	printf("Absolute value = %d\\n", abs(number));
+	return 0;
+}`,
+	  out:"Enter a number: -25\\nAbsolute value = 25"},
+	{...p, variant:"2. Using if-else statement", ni:1,
+	  code:`/* Program 4: Absolute value using if-else */
+#include <stdio.h>
+
+int main()
+{
+	int number, absolute;
+
+	printf("Enter a number: ");
+	scanf("%d", &number);
+
+	if (number < 0)
+		absolute = -number;
+	else
+		absolute = number;
+
+	printf("Absolute value = %d\\n", absolute);
+	return 0;
+}`,
+	  out:"Enter a number: -25\\nAbsolute value = 25"}
+  ];
+  if (p.n === 8) return [
+	{...p, variant:"1. Using nested if", ni:1,
+	  code:`/* Program 8: Greatest of three using nested if */
+#include <stdio.h>
+
+int main()
+{
+	int first, second, third, greatest;
+
+	printf("Enter three numbers: ");
+	scanf("%d %d %d", &first, &second, &third);
+
+	if (first >= second)
+	{
+		if (first >= third)
+			greatest = first;
+		else
+			greatest = third;
+	}
+	else
+	{
+		if (second >= third)
+			greatest = second;
+		else
+			greatest = third;
+	}
+
+	printf("%d is the greatest\\n", greatest);
+	return 0;
+}`,
+	  out:"Enter three numbers: 12 45 30\\n45 is the greatest"},
+	{...p, variant:"2. Using else-if statement", ni:1,
+	  code:`/* Program 8: Greatest of three using else-if */
+#include <stdio.h>
+
+int main()
+{
+	int first, second, third, greatest;
+
+	printf("Enter three numbers: ");
+	scanf("%d %d %d", &first, &second, &third);
+
+	if (first >= second && first >= third)
+		greatest = first;
+	else if (second >= first && second >= third)
+		greatest = second;
+	else
+		greatest = third;
+
+	printf("%d is the greatest\\n", greatest);
+	return 0;
+}`,
+	  out:"Enter three numbers: 12 45 30\\n45 is the greatest"}
+  ];
+  if (p.n === 10) return [
+	{...p, variant:"1. Divisor", ni:1,
+	  code:`/* Program 10: Find all divisors of a number */
+#include <stdio.h>
+
+int main()
+{
+	int number, divisor;
+
+	printf("Enter a positive integer: ");
+	scanf("%d", &number);
+
+	if (number <= 0)
+	{
+		printf("Please enter a positive integer.\\n");
+		return 0;
+	}
+
+	printf("Divisors of %d: ", number);
+	for (divisor = 1; divisor <= number; divisor++)
+	{
+		if (number % divisor == 0)
+			printf("%d ", divisor);
+	}
+	printf("\\n");
+	return 0;
+}`,
+	  out:"Enter a positive integer: 12\\nDivisors of 12: 1 2 3 4 6 12 "},
+	{...p, variant:"2. Factorial", ni:1,
+	  code:`/* Program 10: Calculate the factorial of a number */
+#include <stdio.h>
+
+int main()
+{
+	int number, factor;
+	unsigned long long factorial = 1;
+
+	printf("Enter a number from 0 to 20: ");
+	scanf("%d", &number);
+
+	if (number < 0 || number > 20)
+	{
+		printf("Enter a number from 0 to 20.\\n");
+		return 0;
+	}
+
+	for (factor = 1; factor <= number; factor++)
+		factorial *= factor;
+
+	printf("Factorial of %d = %llu\\n", number, factorial);
+	return 0;
+}`,
+	  out:"Enter a number from 0 to 20: 5\\nFactorial of 5 = 120"}
+  ];
+  return [p];
+});
+
 /* =====================================================================
    1. Dev-C++ style code screenshot  (drawn at natural size, 3x sharp)
    ===================================================================== */
@@ -36404,7 +36555,7 @@ function rng(seed){ let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 
 function renderConsole(p){
   const r = rng(p.n * 7919);
   const secs = p.ni === 0 ? (0.05 + r()*0.45) : (2.2 + p.ni*2.4 + r()*3);
-  const lines = p.out.split("\n").concat(["", "-".repeat(32),
+	const lines = p.out.replaceAll(String.fromCharCode(92) + "n", "\n").split("\n").concat(["", "-".repeat(32),
     "Process exited after " + secs.toFixed(2) + " seconds with return value 0",
     "Press any key to continue . . ."]);
   const W = CON.W, H = Math.ceil(CON.BAR + 7 + lines.length*CON.LH + 12);
@@ -36465,76 +36616,38 @@ function layout(opts, codes, cons){
     y += lineH(size) + AFTER;
   };
   const empty = (size = 16) => { y += lineH(size) + AFTER; };
-  const image = (img, wpx, hpx) => {
-    page.push({t:"img", img, x:MG, y, w:wpx*PX, h:hpx*PX});
-    y += hpx*PX + AFTER;
-  };
+	const image = (img, wpx, hpx) => {
+		page.push({t:"img", img, x:MG, y, w:wpx*PX, h:hpx*PX});
+		y += hpx*PX + AFTER;
+	};
   const D = [];                                   // docx instructions
   const dTitle = (s, brk) => D.push({k:"title", s, brk});
   if (opts.front) {
     newPage();
-    const tl = opts.title.indexOf(" (") > 0 ? [opts.title.slice(0,opts.title.indexOf(" (")), opts.title.slice(opts.title.indexOf(" (")+1)] : [opts.title];
-    y = MG + 190;
-    tl.forEach(l => wrapText(l, 28, CWPT).forEach(w => { page.push({t:"text", s:w, size:28, y, x:MG, align:"center"}); y += lineH(28); }));
-    y += AFTER + 18;
-    page.push({t:"text", s:opts.cls, size:20, y, x:MG, align:"center"}); y += lineH(20) + AFTER + 14;
-    page.push({t:"text", s:"Name: " + opts.name, size:20, y, x:MG, align:"center"});
-	y += lineH(20) + AFTER;
-	if (opts.roll) page.push({t:"text", s:"Roll Number: " + opts.roll, size:20, y, x:MG, align:"center"});
-	D.push({k:"cover", lines:tl, cls:opts.cls, name:opts.name, roll:opts.roll});
+    page.push({t:"img", img:opts.coverPage, x:0, y:0, w:PGW, h:PGH});
+    D.push({k:"cover", page:opts.coverPage});
   }
-  PROGRAMS.forEach((p, i) => {
+	PROGRAM_LIST.forEach((p, i) => {
     const code = codes[i], con = cons[i];
     const qLines = wrapText(QUESTIONS[p.n-1], 16, CWPT);
     const MAXW = 601;                                       // content width in css px
     const scMax = Math.min(2.3, MAXW / code.w);             // template shows code at ~2.3x
     const scnMax = Math.min(1.149, MAXW / con.w);
-    const head = lineH(26) + AFTER + qLines.length*lineH(16) + AFTER;
-    const para = lineH(16) + AFTER;
-    const fixedA = head + para*3 + para*4 + 2*AFTER;        // Q-empty, Input:, empty | empty, empty, Output:, empty
-		if (!page || (opts.front && i === 0)) newPage();
-		const chooseLayout = startY => {
-			const availA = LIMIT - startY - fixedA;
-			let sc = scMax, scn = scnMax, mode = "A";
-			const need = () => code.h*sc*PX + con.h*scn*PX;
-			if (need() > availA) {
-				sc = Math.max(Math.min(sc, (availA - con.h*scn*PX) / (code.h*PX)), 1.6);
-				if (need() > availA) {
-					scn = Math.max((availA - code.h*sc*PX) / (con.h*PX), 0.9);
-					if (need() > availA) mode = "B";
-				}
-			}
-			return {sc, scn, mode};
-		};
-		let sizing = chooseLayout(y);
-		if (sizing.mode === "B" && y > MG) {
-			const readableCodeHeight = code.h * Math.min(scMax, 1.6) * PX;
-			const availableForCode = LIMIT - (y + head + para + AFTER);
-			if (availableForCode < readableCodeHeight) {
-				newPage();
-				sizing = chooseLayout(y);
-			}
-		}
-		let {sc, scn, mode} = sizing;
+		newPage();
     text("Program-" + p.n, 26, {align:"center", ul:true});
     qLines.forEach((l, k) => { page.push({t:"text", s:l, size:16, y, x:MG}); y += lineH(16) + (k === qLines.length-1 ? AFTER : 0); });
-    if (mode === "A") {
-      empty(); text("Input:", 16); empty();
-      image(code, code.w*sc, code.h*sc);
-      empty(); empty();
-      text("Output:", 16); empty();
-      image(con, con.w*scn, con.h*scn);
-    } else {
-      text("Input:", 16);
-      const availB = LIMIT - y - AFTER;
-		sc = Math.min(scMax, Math.max(Math.min(scMax, 1.6), availB / (code.h*PX)));
-      image(code, code.w*sc, code.h*sc);
-      newPage();
-      text("Output:", 16); empty();
-      image(con, con.w*scnMax, con.h*scnMax);
-      scn = scnMax;
-    }
-    D.push({k:"prog", p, qLines, mode, code, con, sc, scn});
+		if (p.variant) text(p.variant, 16);
+		const contentHeight = LIMIT - y - 2 * (lineH(16) + AFTER) - 2 * AFTER;
+		let sc = Math.min(scMax, 1.25), scn = Math.min(scnMax, 1.05);
+		const imageHeight = code.h * sc * PX + con.h * scn * PX;
+		const factor = Math.min(1, contentHeight / imageHeight);
+		sc *= factor;
+		scn *= factor;
+		text("Input:", 16);
+		image(code, code.w*sc, code.h*sc);
+		text("Output:", 16);
+		image(con, con.w*scn, con.h*scn);
+		D.push({k:"prog", p, qLines, code, con, sc, scn});
   });
   return {pages, D};
 }
@@ -36561,6 +36674,29 @@ function drawPreview(pg){
   return cv;
 }
 const toBytes = cv => new Promise(res => cv.toBlob(b => b.arrayBuffer().then(buf => res(new Uint8Array(buf))), "image/png"));
+async function loadCoverPage(opts){
+	const source = new Image();
+	source.src = "source-cover-300.png";
+	await source.decode();
+	const canvas = document.createElement("canvas");
+	canvas.width = source.naturalWidth;
+	canvas.height = source.naturalHeight;
+	const context = canvas.getContext("2d");
+	context.drawImage(source, 0, 0);
+	const scale = canvas.width / PGW;
+	context.fillStyle = "#fff";
+	context.fillRect(72 * scale, 406 * scale, (PGW - 144) * scale, 29 * scale);
+	context.fillStyle = "#000";
+	context.textBaseline = "alphabetic";
+	context.textAlign = "center";
+	context.font = `bold ${20 * scale}px "Liberation Serif", "Times New Roman", serif`;
+	context.fillText(opts.cls, PGW * scale / 2, 430.68 * scale);
+	context.textAlign = "left";
+	context.font = `bold ${18 * scale}px "Liberation Serif", "Times New Roman", serif`;
+	context.fillText(opts.name, 455 * scale, 664.816 * scale);
+	context.fillText(opts.roll, 469 * scale, 695.296 * scale);
+	return {canvas, w:canvas.width, h:canvas.height, bytes:await toBytes(canvas)};
+}
 async function buildPdf(S){
   const {PDFDocument, StandardFonts, rgb} = PDFLib;
   const pdf = await PDFDocument.create();
@@ -36596,27 +36732,31 @@ async function buildDocx(S){
   const emp = () => new Paragraph({spacing:{before:0, after:70, line:100}, children:[]});
   const imgP = (img, sc, name) => new Paragraph({spacing:{before:0, after:80, line:220}, children:[new ImageRun({type:"png", data:img.bytes,
       transformation:{width:Math.round(img.w*sc*0.88), height:Math.round(img.h*sc*0.88)}, altText:{title:name, description:name, name}})]});
+  const coverKids = [];
   const kids = [];
-  for (const d of S.D) {
+	let firstProgram = true;
+	for (const d of S.D) {
     if (d.k === "cover") {
-      d.lines.forEach((l, i) => kids.push(tp(l, 28, {center:true, spacing:{before:i ? 0 : 3800, after:i === d.lines.length-1 ? 360 : 0}})));
-      kids.push(tp(d.cls, 20, {center:true, spacing:{after:280}}));
-      kids.push(tp("Name: " + d.name, 20, {center:true}));
-	if (d.roll) kids.push(tp("Roll Number: " + d.roll, 20, {center:true}));
+			coverKids.push(new Paragraph({alignment:AlignmentType.CENTER, spacing:{before:0, after:0, line:0}, children:[new ImageRun({type:"png", data:d.page.bytes,
+				transformation:{width:793, height:1122}, altText:{title:"FOP lab cover", description:"Cover based on the supplied university front page", name:"FOP lab cover"}})]}));
     } else {
-      const first = d.p.n === 1 && !S.opts.front;
-      kids.push(tp("Program-" + d.p.n, 26, {center:true, ul:true, brk:false, spacing:{after:100}}));
-      d.qLines.length; kids.push(tp(QUESTIONS[d.p.n-1], 16));
+			kids.push(tp("Program-" + d.p.n, 26, {center:true, ul:true, brk:!S.opts.front && !firstProgram, spacing:{after:100}}));
+			kids.push(tp(QUESTIONS[d.p.n-1], 16));
+			if (d.p.variant) kids.push(tp(d.p.variant, 16));
       if (d.mode === "A") {
         kids.push(tp("Input:", 16), imgP(d.code, d.sc, "Program " + d.p.n + " code"), tp("Output:", 16), imgP(d.con, d.scn, "Program " + d.p.n + " output"));
       } else {
         kids.push(tp("Input:", 16), imgP(d.code, d.sc, "Program " + d.p.n + " code"), tp("Output:", 16), imgP(d.con, d.scn, "Program " + d.p.n + " output"));
       }
+			firstProgram = false;
     }
   }
   const doc = new Document({
     styles:{default:{document:{run:{font:"Arial", size:24}, paragraph:{spacing:{after:160, line:276}}}}},
-    sections:[{properties:{page:{size:{width:11906, height:16838}, margin:{top:900, bottom:900, left:1100, right:1100}}}, children:kids}]
+		sections:S.opts.front ? [
+			{properties:{page:{size:{width:11906, height:16838}, margin:{top:0, bottom:0, left:0, right:0}}}, children:coverKids},
+			{properties:{page:{size:{width:11906, height:16838}, margin:{top:900, bottom:900, left:1100, right:1100}}}, children:kids}
+		] : [{properties:{page:{size:{width:11906, height:16838}, margin:{top:900, bottom:900, left:1100, right:1100}}}, children:kids}]
   });
   return Packer.toBlob(doc);
 }
@@ -36636,16 +36776,18 @@ const safeName = s => s.replace(/[^A-Za-z0-9]+/g, "_").replace(/^_|_$/g, "");
 
 $("go").onclick = async () => {
   const name = $("name").value.trim();
-	const opts = {name, roll:$("roll").value.trim(), cls:$("cls").value.trim() || "B.Sc. Maths and Computing",
-    title:$("title").value.trim() || "Fundamentals of Programming Lab (FOP Lab) (OSU-107-V)", front:$("front").checked};
+	const roll = $("roll").value.trim();
+	const opts = {name, roll, cls:$("cls").value, front:$("front").checked};
   const msg = $("msg"), btn = $("go");
   if (!name) { msg.style.color = "#b00"; msg.textContent = "Please enter your name."; return; }
+	if (!roll) { msg.style.color = "#b00"; msg.textContent = "Please enter your roll number."; return; }
   btn.disabled = true; msg.style.color = "#555"; msg.textContent = "Creating preview...";
   try {
     await Promise.all(["400 13px CMono","700 13px CMono","italic 400 13px CMono"].map(f => document.fonts.load(f)));
     if (!MFONT) { const m = await PDFLib.PDFDocument.create(); MFONT = await m.embedFont(PDFLib.StandardFonts.HelveticaBold); }
-    const codes = PROGRAMS.map(p => renderEditor(p.code.replace(/\s+$/,"") + "\n\n//" + name));
-    const cons = PROGRAMS.map(p => renderConsole(p));
+	if (opts.front) opts.coverPage = await loadCoverPage(opts);
+	const codes = PROGRAM_LIST.map(p => renderEditor(p.code.trimEnd() + "\n\n// " + name + " (" + roll + ")"));
+	const cons = PROGRAM_LIST.map(p => renderConsole(p));
     for (const im of [...codes, ...cons]) im.bytes = await toBytes(im.canvas);
     const {pages, D} = layout(opts, codes, cons);
     STATE = {opts, pages, D};
