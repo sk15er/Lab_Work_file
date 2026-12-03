@@ -26,6 +26,13 @@
   .bar span{font-weight:bold;flex:1;min-width:140px}
   .bar button.pdf{background:#c0392b}
   #pages canvas{display:block;width:100%;max-width:794px;height:auto;margin:0 auto 18px;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+	details.editors{margin-top:18px;border-top:1px solid #ddd;padding-top:14px}
+	details.editors summary{font-weight:bold;cursor:pointer;font-size:14px}
+	.program-editor{border-bottom:1px solid #e5e5e5;padding:12px 0}
+	.program-editor h3{font-size:14px;margin:0 0 8px}
+	.program-editor label{display:block;font-size:12px;font-weight:bold;margin:8px 0 4px}
+	.program-editor textarea{display:block;width:100%;min-height:180px;padding:10px;border:1px solid #bbb;border-radius:4px;font:13px/1.45 "Cascadia Mono",Consolas,monospace;resize:vertical;tab-size:4}
+	.program-editor textarea.output-edit{min-height:70px}
 </style>
 </head>
 <body>
@@ -42,6 +49,10 @@
 	<label class="f" for="roll">Roll number</label>
 	<input id="roll" type="text" placeholder="e.g. 24MC001" required>
   <label class="chk"><input id="front" type="checkbox" checked> Include front page</label>
+	<details class="editors">
+	  <summary>Edit program code and sample output</summary>
+	  <div id="program-editors"></div>
+	</details>
 	<button id="go">Generate Preview</button>
   <div id="msg"></div>
 </div>
@@ -36309,23 +36320,23 @@ const QUESTIONS = [
 "Write a program to print “HELLO”.","Write a program to add two numbers.","Write a program to calculate simple interest.","Write a program to calculate absolute value of a number.","Write a program to swap the values of two numbers.","Write a program to find gross salary of a person.","Write a program to check if a number is even or odd.","Write a program to find greatest of three numbers.","Write a program to find the grade of a student given his marks.","Write a program to find divisor or factorial of a given number.","Write a program to print the Fibonacci series.","Write a program to print first ten natural numbers.","Write a program to print the reverse of a number.","Write a program to print the multiplication table of a given number.","Write a program to find grade of a list of students given their marks.","Write a program to using function power(a,b) to calculate the value of a raised to b.","Write a program to print 1-D array of 10 numbers in reverse order."];
 const PROGRAM_LIST = PROGRAMS.flatMap(p => {
   if (p.n === 4) return [
-	{...p, variant:"1. Using abs() function", ni:1,
-	  code:`/* Program 4: Absolute value using abs() */
+	{...p, variant:"Using abs() function", part:"a", ni:1,
+	  code:`/* Program 4: Absolute value using fabs() */
 #include <stdio.h>
-#include <stdlib.h>
+#include <math.h>
 
 int main()
 {
-	int number;
+	double number;
 
 	printf("Enter a number: ");
-	scanf("%d", &number);
+	scanf("%lf", &number);
 
-	printf("Absolute value = %d\\n", abs(number));
+	printf("Absolute value = %.0f\\n", fabs(number));
 	return 0;
 }`,
 	  out:"Enter a number: -25\\nAbsolute value = 25"},
-	{...p, variant:"2. Using if-else statement", ni:1,
+	{...p, variant:"Using if-else statement", part:"b", ni:1,
 	  code:`/* Program 4: Absolute value using if-else */
 #include <stdio.h>
 
@@ -36347,7 +36358,7 @@ int main()
 	  out:"Enter a number: -25\\nAbsolute value = 25"}
   ];
   if (p.n === 8) return [
-	{...p, variant:"1. Using nested if", ni:1,
+	{...p, variant:"Using nested if", part:"a", ni:1,
 	  code:`/* Program 8: Greatest of three using nested if */
 #include <stdio.h>
 
@@ -36377,7 +36388,7 @@ int main()
 	return 0;
 }`,
 	  out:"Enter three numbers: 12 45 30\\n45 is the greatest"},
-	{...p, variant:"2. Using else-if statement", ni:1,
+	{...p, variant:"Using else-if statement", part:"b", ni:1,
 	  code:`/* Program 8: Greatest of three using else-if */
 #include <stdio.h>
 
@@ -36401,7 +36412,7 @@ int main()
 	  out:"Enter three numbers: 12 45 30\\n45 is the greatest"}
   ];
   if (p.n === 10) return [
-	{...p, variant:"1. Divisor", ni:1,
+	{...p, variant:"Divisor", part:"a", ni:1,
 	  code:`/* Program 10: Find all divisors of a number */
 #include <stdio.h>
 
@@ -36428,7 +36439,7 @@ int main()
 	return 0;
 }`,
 	  out:"Enter a positive integer: 12\\nDivisors of 12: 1 2 3 4 6 12 "},
-	{...p, variant:"2. Factorial", ni:1,
+	{...p, variant:"Factorial", part:"b", ni:1,
 	  code:`/* Program 10: Calculate the factorial of a number */
 #include <stdio.h>
 
@@ -36455,6 +36466,36 @@ int main()
 	  out:"Enter a number from 0 to 20: 5\\nFactorial of 5 = 120"}
   ];
   return [p];
+});
+
+const solutionTitle = p => `Program-${p.n}${p.part ? ` (${p.part})` : ""}`;
+const displayOutput = value => value.replaceAll(String.fromCharCode(92) + "n", "\n");
+const editorList = document.getElementById("program-editors");
+const addProgramField = (section, index, key, labelText, value, className = "") => {
+	const label = document.createElement("label");
+	label.htmlFor = `program-${key}-${index}`;
+	label.textContent = labelText;
+	const input = document.createElement("textarea");
+	input.id = label.htmlFor;
+	input.className = className;
+	input.spellcheck = false;
+	input.value = value;
+	section.append(label, input);
+};
+PROGRAM_LIST.forEach((program, index) => {
+	const section = document.createElement("section");
+	section.className = "program-editor";
+	const heading = document.createElement("h3");
+	heading.textContent = solutionTitle(program) + (program.variant ? " - " + program.variant : "");
+	section.append(heading);
+	addProgramField(section, index, "title", "Program heading", solutionTitle(program), "short-edit");
+	addProgramField(section, index, "question", "Program description", QUESTIONS[program.n - 1]);
+	addProgramField(section, index, "variant", "Method / part label", program.variant || "", "short-edit");
+	addProgramField(section, index, "input-label", "Code section label", "Input:", "short-edit");
+	addProgramField(section, index, "code", "C code", program.code.trimEnd());
+	addProgramField(section, index, "output-label", "Output section label", "Output:", "short-edit");
+	addProgramField(section, index, "output", "Sample output", displayOutput(program.out), "output-edit");
+	editorList.append(section);
 });
 
 /* =====================================================================
@@ -36634,7 +36675,7 @@ function layout(opts, codes, cons){
     const scMax = Math.min(2.3, MAXW / code.w);             // template shows code at ~2.3x
     const scnMax = Math.min(1.149, MAXW / con.w);
 		newPage();
-    text("Program-" + p.n, 26, {align:"center", ul:true});
+		text(solutionTitle(p), 26, {align:"center", ul:true});
     qLines.forEach((l, k) => { page.push({t:"text", s:l, size:16, y, x:MG}); y += lineH(16) + (k === qLines.length-1 ? AFTER : 0); });
 		if (p.variant) text(p.variant, 16);
 		const contentHeight = LIMIT - y - 2 * (lineH(16) + AFTER) - 2 * AFTER;
@@ -36694,7 +36735,7 @@ async function loadCoverPage(opts){
 	context.textAlign = "left";
 	context.font = `bold ${18 * scale}px "Liberation Serif", "Times New Roman", serif`;
 	context.fillText(opts.name, 455 * scale, 664.816 * scale);
-	context.fillText(opts.roll, 469 * scale, 695.296 * scale);
+	context.fillText(opts.roll, 455 * scale, 695.296 * scale);
 	return {canvas, w:canvas.width, h:canvas.height, bytes:await toBytes(canvas)};
 }
 async function buildPdf(S){
@@ -36740,7 +36781,7 @@ async function buildDocx(S){
 			coverKids.push(new Paragraph({alignment:AlignmentType.CENTER, spacing:{before:0, after:0, line:0}, children:[new ImageRun({type:"png", data:d.page.bytes,
 				transformation:{width:793, height:1122}, altText:{title:"FOP lab cover", description:"Cover based on the supplied university front page", name:"FOP lab cover"}})]}));
     } else {
-			kids.push(tp("Program-" + d.p.n, 26, {center:true, ul:true, brk:!S.opts.front && !firstProgram, spacing:{after:100}}));
+			kids.push(tp(solutionTitle(d.p), 26, {center:true, ul:true, brk:!S.opts.front && !firstProgram, spacing:{after:100}}));
 			kids.push(tp(QUESTIONS[d.p.n-1], 16));
 			if (d.p.variant) kids.push(tp(d.p.variant, 16));
       if (d.mode === "A") {
@@ -36786,8 +36827,13 @@ $("go").onclick = async () => {
     await Promise.all(["400 13px CMono","700 13px CMono","italic 400 13px CMono"].map(f => document.fonts.load(f)));
     if (!MFONT) { const m = await PDFLib.PDFDocument.create(); MFONT = await m.embedFont(PDFLib.StandardFonts.HelveticaBold); }
 	if (opts.front) opts.coverPage = await loadCoverPage(opts);
-	const codes = PROGRAM_LIST.map(p => renderEditor(p.code.trimEnd() + "\n\n// " + name + " (" + roll + ")"));
-	const cons = PROGRAM_LIST.map(p => renderConsole(p));
+	const editedPrograms = PROGRAM_LIST.map((program, index) => ({
+		...program,
+		code:document.getElementById(`program-code-${index}`).value,
+		out:document.getElementById(`program-output-${index}`).value
+	}));
+	const codes = editedPrograms.map(program => renderEditor(program.code.trimEnd() + "\n\n// " + name + " (" + roll + ")"));
+	const cons = editedPrograms.map(program => renderConsole(program));
     for (const im of [...codes, ...cons]) im.bytes = await toBytes(im.canvas);
     const {pages, D} = layout(opts, codes, cons);
     STATE = {opts, pages, D};
